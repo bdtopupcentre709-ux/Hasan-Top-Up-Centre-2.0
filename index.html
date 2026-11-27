@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<XXXXXXX lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Diamond Top-Up BD</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 12px;
+        }
+        header {
+            background-color: #ff9800;
+            color: #000;
+            text-align: center;
+            padding: 14px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 15px auto;
+            background-color: #1e1e1e;
+            padding: 16px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        .step {
+            margin-bottom: 22px;
+        }
+        .step h3 {
+            border-left: 4px solid #ff9800;
+            padding-left: 10px;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        .category-title {
+            color: #ff9800;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 16px 0 8px 0;
+            border-bottom: 1px solid #333;
+            padding-bottom: 4px;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #3a3a3a;
+            font-size: 16px;
+            background-color: #2c2c2c;
+            color: #fff;
+        }
+        input:focus {
+            outline: none;
+            border-color: #ff9800;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+        }
+        .card {
+            background-color: #2c2c2c;
+            padding: 12px 8px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+        .card.full-width {
+            grid-column: span 2;
+            background-color: #28241d;
+            border: 1px solid #554220;
+        }
+        .card:hover, .card.selected {
+            border-color: #ff9800;
+            background-color: #3a3020;
+        }
+        .price {
+            color: #ff9800;
+            font-weight: bold;
+            margin-top: 4px;
+            font-size: 15px;
+        }
+        .payment-box {
+            background-color: #262626;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #ddd;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #25D366;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1ebe5d;
+        }
+    </style>
+</head>
+<body>
+
+<header>🔥 FF Diamond Top-Up Center</header>
+
+<div class="container">
+    <!-- ধাপ ১: প্লেয়ার আইডি -->
+    <div class="step">
+        <h3>১. প্লেয়ার আইডি (UID) দিন</h3>
+        <input type="number" id="uid" placeholder="আপনার Free Fire UID লিখুন">
+    </div>
+
+    <!-- ধাপ ২: ডায়মন্ড সিলেক্ট -->
+    <div class="step">
+        <h3>২. প্যাকেজ সিলেক্ট করুন</h3>
+
+        <div class="category-title">💎 ডায়মন্ড প্যাকেজ</div>
+        <div class="grid">
+            <div class="card" onclick="selectPackage(this, '25 Diamond', 30)">
+                <div>💎 25 Diamond</div>
+                <div class="price">30 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '50 Diamond', 50)">
+                <div>💎 50 Diamond</div>
+                <div class="price">50 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '100 Diamond', 90)">
+                <div>💎 100 Diamond</div>
+                <div class="price">90 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '115 Diamond', 95)">
+                <div>💎 115 Diamond</div>
+                <div class="price">95 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '200 Diamond', 160)">
+                <div>💎 200 Diamond</div>
+                <div class="price">160 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '240 Diamond', 170)">
+                <div>💎 240 Diamond</div>
+                <div class="price">170 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '300 Diamond', 245)">
+                <div>💎 300 Diamond</div>
+                <div class="price">245 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '355 Diamond', 265)">
+                <div>💎 355 Diamond</div>
+                <div class="price">265 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '505 Diamond', 370)">
+                <div>💎 505 Diamond</div>
+                <div class="price">370 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '610 Diamond', 415)">
+                <div>💎 610 Diamond</div>
+                <div class="price">415 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '900 Diamond', 650)">
+                <div>💎 900 Diamond</div>
+                <div class="price">650 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '1010 Diamond', 755)">
+                <div>💎 1010 Diamond</div>
+                <div class="price">755 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '1240 Diamond', 820)">
+                <div>💎 1240 Diamond</div>
+                <div class="price">820 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '2015 Diamond', 1380)">
+                <div>💎 2015 Diamond</div>
+                <div class="price">1380 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '3010 Diamond', 2020)">
+                <div>💎 3010 Diamond</div>
+                <div class="price">2020 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, '4010 Diamond', 2675)">
+                <div>💎 4010 Diamond</div>
+                <div class="price">2675 TK</div>
+            </div>
+        </div>
+
+        <div class="category-title">👑 মেম্বারশিপ (Membership)</div>
+        <div class="grid">
+            <div class="card" onclick="selectPackage(this, 'Weekly Membership', 170)">
+                <div>👑 Weekly</div>
+                <div class="price">170 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, 'Monthly Membership', 800)">
+                <div>👑 Monthly</div>
+                <div class="price">800 TK</div>
+            </div>
+        </div>
+
+        <div class="category-title">🚀 Level Up Pass প্যাকেজ</div>
+        <div class="grid">
+            <div class="card" onclick="selectPackage(this, 'Level 6 (120 Diamond)', 70)">
+                <div>Level 6 ➔ 120💎</div>
+                <div class="price">70 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, 'Level 10 (200 Diamond)', 90)">
+                <div>Level 10 ➔ 200💎</div>
+                <div class="price">90 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, 'Level 15 (200 Diamond)', 90)">
+                <div>Level 15 ➔ 200💎</div>
+                <div class="price">90 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, 'Level 20 (200 Diamond)', 90)">
+                <div>Level 20 ➔ 200💎</div>
+                <div class="price">90 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, 'Level 25 (200 Diamond)', 90)">
+                <div>Level 25 ➔ 200💎</div>
+                <div class="price">90 TK</div>
+            </div>
+            <div class="card" onclick="selectPackage(this, 'Level 30 (350 Diamond)', 150)">
+                <div>Level 30 ➔ 350💎</div>
+                <div class="price">150 TK</div>
+            </div>
+            <div class="card full-width" onclick="selectPackage(this, 'Full Package Level 6-30 (1270 Diamond)', 510)">
+                <div>🔥 Full Package: Level 6–30 ➔ 1270💎</div>
+                <div class="price">510 TK</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ধাপ ৩: পেমেন্ট মেথড -->
+    <div class="step">
+        <h3>৩. পেমেন্ট তথ্য (bKash / Nagad)</h3>
+        <div class="payment-box">
+            নিচের নম্বরে <strong>Send Money</strong> করে Transaction ID দিন:<br>
+            <strong>bKash / Nagad: 01711675420 (Personal)</strong>
+        </div>
+        <input type="text" id="trxid" placeholder="Transaction ID লিখুন (যেমন: 9H7G6F5D)">
+    </div>
+
+    <button onclick="sendToWhatsApp()">WhatsApp-এ অর্ডার পাঠান</button>
+</div>
+
+<script>
+    let selectedPkg = "";
+    let selectedPrice = 0;
+
+    // এখানে নিজের WhatsApp নম্বর দিন (880 দিয়ে শুরু, + বা space ছাড়া)
+    const myWhatsAppNumber = "8801611399485";
+
+    function selectPackage(element, pkgName, price) {
+        let cards = document.querySelectorAll('.card');
+        cards.forEach(c => c.classList.remove('selected'));
+        element.classList.add('selected');
+        selectedPkg = pkgName;
+        selectedPrice = price;
+    }
+
+    function sendToWhatsApp() {
+        let uid = document.getElementById('uid').value.trim();
+        let trxid = document.getElementById('trxid').value.trim();
+
+        if (!uid || !selectedPkg || !trxid) {
+            alert("দয়া করে UID, প্যাকেজ এবং Transaction ID সবকিছু সঠিকভাবে পূরণ করুন!");
+            return;
+        }
+
+        let message =
+            "🔥 *নতুন Free Fire Top-Up অর্ডার* 🔥%0a" +
+            "------------------------%0a" +
+            "🆔 *Player UID:* " + uid + "%0a" +
+            "💎 *প্যাকেজ:* " + selectedPkg + "%0a" +
+            "💰 *টাকা:* " + selectedPrice + " TK%0a" +
+            "🧾 *TrxID:* " + trxid;
+
+        let url = "https://wa.me/" + myWhatsAppNumber + "?text=" + message;
+        window.open(url, "_blank");
+    }
+</script>
+
+</body>XXXXXX
