@@ -1,298 +1,323 @@
 <!DOCTYPE html>
-<XXXXXXX lang="bn">
+<html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FF Diamond Top-Up BD</title>
+    <title>Hasan Top-Up Centre</title>
     <style>
-        * {
-            box-sizing: border-box;
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background-color: #f0f4f8; color: #1e293b; padding-bottom: 75px; }
+
+        /* Top Navbar */
+        .navbar {
+            background: #ffffff;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
-            color: #ffffff;
-            margin: 0;
-            padding: 12px;
+        .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; color: #0f172a; }
+        .brand-logo {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            color: #fff; width: 34px; height: 34px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 14px;
         }
-        header {
-            background-color: #ff9800;
-            color: #000;
-            text-align: center;
-            padding: 14px;
-            font-size: 20px;
-            font-weight: bold;
-            border-radius: 8px;
+        .nav-right { display: flex; align-items: center; gap: 8px; }
+        .wallet-badge {
+            background: #1d4ed8; color: #fff; padding: 6px 12px;
+            border-radius: 20px; font-size: 13px; font-weight: bold;
         }
-        .container {
-            max-width: 600px;
-            margin: 15px auto;
-            background-color: #1e1e1e;
-            padding: 16px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        .avatar {
+            background: #cbd5e1; color: #1e293b; width: 32px; height: 32px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;
         }
-        .step {
-            margin-bottom: 22px;
+
+        /* Notice Bar */
+        .notice-bar {
+            background: #1e40af; color: #fff; margin: 10px 12px;
+            padding: 8px 12px; border-radius: 8px; display: flex; align-items: center; gap: 10px; font-size: 13px;
         }
-        .step h3 {
-            border-left: 4px solid #ff9800;
-            padding-left: 10px;
-            margin-bottom: 12px;
-            font-size: 16px;
+        .notice-tag {
+            background: #fff; color: #1e40af; font-weight: bold;
+            padding: 2px 8px; border-radius: 12px; font-size: 11px; white-space: nowrap;
         }
-        .category-title {
-            color: #ff9800;
-            font-size: 14px;
-            font-weight: bold;
-            margin: 16px 0 8px 0;
-            border-bottom: 1px solid #333;
-            padding-bottom: 4px;
+
+        /* Banner */
+        .banner {
+            margin: 10px 12px;
+            background: linear-gradient(135deg, #090d16, #1e1b4b, #7f1d1d);
+            border-radius: 12px; padding: 20px 16px; color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
+        .banner h2 { font-size: 20px; color: #fbbf24; margin-bottom: 6px; }
+        .banner p { font-size: 12px; color: #e2e8f0; line-height: 1.5; margin-bottom: 12px; }
+        .banner-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+        .b-badge { background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 20px; font-size: 11px; }
+
+        /* Social Support Grid */
+        .social-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px;
+        }
+        .social-btn {
+            background: #1d4ed8; color: #fff; text-decoration: none;
+            padding: 10px 8px; border-radius: 8px; display: flex; align-items: center; gap: 6px;
+            font-size: 12px; font-weight: bold; box-shadow: 0 2px 4px rgba(29,78,216,0.2);
+        }
+        .social-btn span { display: block; font-size: 9px; font-weight: normal; opacity: 0.85; }
+
+        /* Section Title */
+        .section-title {
+            margin: 16px 12px 10px; font-size: 16px; font-weight: 800; color: #0f172a;
+            border-left: 4px solid #1d4ed8; padding-left: 8px;
+        }
+
+        /* Game Category Cards */
+        .cat-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 12px;
+        }
+        .cat-card {
+            background: #fff; border-radius: 10px; overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06); text-align: center; cursor: pointer;
+            transition: transform 0.2s; border: 2px solid transparent;
+        }
+        .cat-card:hover { transform: translateY(-2px); border-color: #1d4ed8; }
+        .cat-thumb {
+            height: 95px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: #fff; font-weight: bold; padding: 8px; font-size: 13px;
+        }
+        .bg-1 { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
+        .bg-2 { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+        .bg-3 { background: linear-gradient(135deg, #dc2626, #7f1d1d); }
+        .cat-name { padding: 8px 4px; font-size: 11px; font-weight: 700; color: #1e293b; }
+
+        /* Order Section */
+        .order-box {
+            background: #fff; margin: 16px 12px; padding: 16px;
+            border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .step-label { font-size: 14px; font-weight: 700; margin: 12px 0 8px; color: #1e3a8a; }
         input[type="text"], input[type="number"] {
-            width: 100%;
-            padding: 12px;
-            border-radius: 6px;
-            border: 1px solid #3a3a3a;
-            font-size: 16px;
-            background-color: #2c2c2c;
-            color: #fff;
+            width: 100%; padding: 11px; border: 1.5px solid #cbd5e1;
+            border-radius: 8px; font-size: 15px; outline: none;
         }
-        input:focus {
-            outline: none;
-            border-color: #ff9800;
+        input:focus { border-color: #1d4ed8; }
+
+        .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .pkg-item {
+            border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 10px 6px;
+            text-align: center; cursor: pointer; background: #f8fafc; font-size: 13px; font-weight: 600;
         }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 9px;
+        .pkg-item.selected { border-color: #1d4ed8; background: #eff6ff; color: #1d4ed8; }
+        .pkg-price { color: #1d4ed8; font-weight: 800; margin-top: 3px; }
+        .full-span { grid-column: span 2; }
+
+        /* Payment Box */
+        .pay-info {
+            background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px;
+            border-radius: 8px; font-size: 13px; margin-bottom: 10px;
         }
-        .card {
-            background-color: #2c2c2c;
-            padding: 12px 8px;
-            border-radius: 8px;
-            text-align: center;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: 0.2s;
-            font-size: 14px;
+        .copy-row {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #fff; padding: 7px 10px; border-radius: 6px; margin-top: 6px; border: 1px solid #93c5fd;
         }
-        .card.full-width {
-            grid-column: span 2;
-            background-color: #28241d;
-            border: 1px solid #554220;
+        .copy-btn {
+            background: #1d4ed8; color: #fff; border: none; padding: 5px 12px;
+            border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 12px;
         }
-        .card:hover, .card.selected {
-            border-color: #ff9800;
-            background-color: #3a3020;
+        .submit-btn {
+            width: 100%; background: #16a34a; color: #fff; border: none;
+            padding: 13px; border-radius: 8px; font-size: 16px; font-weight: bold;
+            margin-top: 12px; cursor: pointer;
         }
-        .price {
-            color: #ff9800;
-            font-weight: bold;
-            margin-top: 4px;
-            font-size: 15px;
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+            display: flex; justify-content: space-around; align-items: center;
+            padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); z-index: 100;
         }
-        .payment-box {
-            background-color: #262626;
-            padding: 12px;
-            border-radius: 6px;
-            font-size: 14px;
-            color: #ddd;
-            margin-bottom: 10px;
-            line-height: 1.5;
-        }
-        button {
-            width: 100%;
-            padding: 14px;
-            background-color: #25D366;
-            color: #fff;
-            border: none;
-            border-radius: 6px;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        button:hover {
-            background-color: #1ebe5d;
+        .nav-item { text-align: center; font-size: 11px; color: #64748b; text-decoration: none; font-weight: 600; }
+        .nav-item.active { color: #1d4ed8; }
+        .nav-center {
+            background: #1d4ed8; color: #fff; width: 44px; height: 44px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 22px; margin-top: -22px; box-shadow: 0 4px 10px rgba(29,78,216,0.4);
         }
     </style>
 </head>
 <body>
 
-<header>🔥 FF Diamond Top-Up Center</header>
+    <!-- Top Header -->
+    <div class="navbar">
+        <div class="brand">
+            <div class="brand-logo">HT</div>
+            <div>HASAN TOP-UP</div>
+        </div>
+        <div class="nav-right">
+            <div class="wallet-badge">⚡ 24/7 Active</div>
+            <div class="avatar">H</div>
+        </div>
+    </div>
 
-<div class="container">
-    <!-- ধাপ ১: প্লেয়ার আইডি -->
-    <div class="step">
-        <h3>১. প্লেয়ার আইডি (UID) দিন</h3>
+    <!-- Running Notice -->
+    <div class="notice-bar">
+        <span class="notice-tag">NOTICE</span>
+        <marquee scrollamount="4">আমাদের ওয়েবসাইটে স্বাগতম! যেকোনো ডায়মন্ড প্যাকেজ অর্ডার করার সাথে সাথে দ্রুত ডেলিভারি দেওয়া হয়।</marquee>
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="banner">
+        <h2>WELCOME TO HASAN TOP-UP</h2>
+        <p>বাংলাদেশের বিশ্বস্ত Free Fire ডায়মন্ড টপ-আপ শপ। বিকাশ ও নগদের মাধ্যমে দ্রুত ও নিরাপদে টপ-আপ করুন।</p>
+        <div class="banner-badges">
+            <span class="b-badge">⚡ ইনস্ট্যান্ট ডেলিভারি</span>
+            <span class="b-badge">💳 bKash / Nagad</span>
+        </div>
+    </div>
+
+    <!-- Support Buttons -->
+    <div class="social-grid">
+        <a href="#" id="tgLink" class="social-btn">✈️ <div><span>SUPPORT</span>Telegram</div></a>
+        <a href="#" id="waSupportLink" class="social-btn">💬 <div><span>CHAT</span>WhatsApp</div></a>
+        <a href="#" id="fbLink" class="social-btn">📘 <div><span>PAGE</span>Facebook</div></a>
+    </div>
+
+    <!-- Category Section -->
+    <div class="section-title">FF Top Up ক্যাটাগরি</div>
+    <div class="cat-grid">
+        <div class="cat-card" onclick="scrollToSection('diamond-sec')">
+            <div class="cat-thumb bg-1">💎<br>UID Top-Up</div>
+            <div class="cat-name">Diamond Top-Up</div>
+        </div>
+        <div class="cat-card" onclick="scrollToSection('member-sec')">
+            <div class="cat-thumb bg-2">👑<br>Weekly / Monthly</div>
+            <div class="cat-name">Membership</div>
+        </div>
+        <div class="cat-card" onclick="scrollToSection('level-sec')">
+            <div class="cat-thumb bg-3">🚀<br>Level Up Pass</div>
+            <div class="cat-name">Level Up Pass</div>
+        </div>
+    </div>
+
+    <!-- Order Section -->
+    <div class="order-box" id="orderArea">
+        <div class="step-label">১. প্লেয়ার আইডি (UID) দিন</div>
         <input type="number" id="uid" placeholder="আপনার Free Fire UID লিখুন">
-    </div>
 
-    <!-- ধাপ ২: ডায়মন্ড সিলেক্ট -->
-    <div class="step">
-        <h3>২. প্যাকেজ সিলেক্ট করুন</h3>
-
-        <div class="category-title">💎 ডায়মন্ড প্যাকেজ</div>
-        <div class="grid">
-            <div class="card" onclick="selectPackage(this, '25 Diamond', 30)">
-                <div>💎 25 Diamond</div>
-                <div class="price">30 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '50 Diamond', 50)">
-                <div>💎 50 Diamond</div>
-                <div class="price">50 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '100 Diamond', 90)">
-                <div>💎 100 Diamond</div>
-                <div class="price">90 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '115 Diamond', 95)">
-                <div>💎 115 Diamond</div>
-                <div class="price">95 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '200 Diamond', 160)">
-                <div>💎 200 Diamond</div>
-                <div class="price">160 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '240 Diamond', 170)">
-                <div>💎 240 Diamond</div>
-                <div class="price">170 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '300 Diamond', 245)">
-                <div>💎 300 Diamond</div>
-                <div class="price">245 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '355 Diamond', 265)">
-                <div>💎 355 Diamond</div>
-                <div class="price">265 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '505 Diamond', 370)">
-                <div>💎 505 Diamond</div>
-                <div class="price">370 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '610 Diamond', 415)">
-                <div>💎 610 Diamond</div>
-                <div class="price">415 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '900 Diamond', 650)">
-                <div>💎 900 Diamond</div>
-                <div class="price">650 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '1010 Diamond', 755)">
-                <div>💎 1010 Diamond</div>
-                <div class="price">755 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '1240 Diamond', 820)">
-                <div>💎 1240 Diamond</div>
-                <div class="price">820 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '2015 Diamond', 1380)">
-                <div>💎 2015 Diamond</div>
-                <div class="price">1380 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '3010 Diamond', 2020)">
-                <div>💎 3010 Diamond</div>
-                <div class="price">2020 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, '4010 Diamond', 2675)">
-                <div>💎 4010 Diamond</div>
-                <div class="price">2675 TK</div>
-            </div>
+        <div class="step-label" id="diamond-sec">২. ডায়মন্ড প্যাকেজ সিলেক্ট করুন</div>
+        <div class="pkg-grid">
+            <div class="pkg-item" onclick="selectPkg(this, '25 Diamond', 30)">💎 25 Diamond<div class="pkg-price">30 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '50 Diamond', 50)">💎 50 Diamond<div class="pkg-price">50 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '100 Diamond', 90)">💎 100 Diamond<div class="pkg-price">90 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '115 Diamond', 95)">💎 115 Diamond<div class="pkg-price">95 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '200 Diamond', 160)">💎 200 Diamond<div class="pkg-price">160 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '240 Diamond', 170)">💎 240 Diamond<div class="pkg-price">170 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '300 Diamond', 245)">💎 300 Diamond<div class="pkg-price">245 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '355 Diamond', 265)">💎 355 Diamond<div class="pkg-price">265 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '505 Diamond', 370)">💎 505 Diamond<div class="pkg-price">370 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '610 Diamond', 415)">💎 610 Diamond<div class="pkg-price">415 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '900 Diamond', 650)">💎 900 Diamond<div class="pkg-price">650 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '1010 Diamond', 755)">💎 1010 Diamond<div class="pkg-price">755 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '1240 Diamond', 820)">💎 1240 Diamond<div class="pkg-price">820 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '2015 Diamond', 1380)">💎 2015 Diamond<div class="pkg-price">1380 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '3010 Diamond', 2020)">💎 3010 Diamond<div class="pkg-price">2020 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, '4010 Diamond', 2675)">💎 4010 Diamond<div class="pkg-price">2675 TK</div></div>
         </div>
 
-        <div class="category-title">👑 মেম্বারশিপ (Membership)</div>
-        <div class="grid">
-            <div class="card" onclick="selectPackage(this, 'Weekly Membership', 170)">
-                <div>👑 Weekly</div>
-                <div class="price">170 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, 'Monthly Membership', 800)">
-                <div>👑 Monthly</div>
-                <div class="price">800 TK</div>
-            </div>
+        <div class="step-label" id="member-sec">👑 মেম্বারশিপ প্যাকেজ</div>
+        <div class="pkg-grid">
+            <div class="pkg-item" onclick="selectPkg(this, 'Weekly Membership', 170)">👑 Weekly<div class="pkg-price">170 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, 'Monthly Membership', 800)">👑 Monthly<div class="pkg-price">800 TK</div></div>
         </div>
 
-        <div class="category-title">🚀 Level Up Pass প্যাকেজ</div>
-        <div class="grid">
-            <div class="card" onclick="selectPackage(this, 'Level 6 (120 Diamond)', 70)">
-                <div>Level 6 ➔ 120💎</div>
-                <div class="price">70 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, 'Level 10 (200 Diamond)', 90)">
-                <div>Level 10 ➔ 200💎</div>
-                <div class="price">90 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, 'Level 15 (200 Diamond)', 90)">
-                <div>Level 15 ➔ 200💎</div>
-                <div class="price">90 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, 'Level 20 (200 Diamond)', 90)">
-                <div>Level 20 ➔ 200💎</div>
-                <div class="price">90 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, 'Level 25 (200 Diamond)', 90)">
-                <div>Level 25 ➔ 200💎</div>
-                <div class="price">90 TK</div>
-            </div>
-            <div class="card" onclick="selectPackage(this, 'Level 30 (350 Diamond)', 150)">
-                <div>Level 30 ➔ 350💎</div>
-                <div class="price">150 TK</div>
-            </div>
-            <div class="card full-width" onclick="selectPackage(this, 'Full Package Level 6-30 (1270 Diamond)', 510)">
-                <div>🔥 Full Package: Level 6–30 ➔ 1270💎</div>
-                <div class="price">510 TK</div>
-            </div>
+        <div class="step-label" id="level-sec">🚀 Level Up Pass প্যাকেজ</div>
+        <div class="pkg-grid">
+            <div class="pkg-item" onclick="selectPkg(this, 'Level 6 (120 Diamond)', 70)">Level 6 ➔ 120💎<div class="pkg-price">70 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, 'Level 10 (200 Diamond)', 90)">Level 10 ➔ 200💎<div class="pkg-price">90 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, 'Level 15 (200 Diamond)', 90)">Level 15 ➔ 200💎<div class="pkg-price">90 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, 'Level 20 (200 Diamond)', 90)">Level 20 ➔ 200💎<div class="pkg-price">90 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, 'Level 25 (200 Diamond)', 90)">Level 25 ➔ 200💎<div class="pkg-price">90 TK</div></div>
+            <div class="pkg-item" onclick="selectPkg(this, 'Level 30 (350 Diamond)', 150)">Level 30 ➔ 350💎<div class="pkg-price">150 TK</div></div>
+            <div class="pkg-item full-span" onclick="selectPkg(this, 'Full Package Level 6-30 (1270 Diamond)', 510)">🔥 Full Package: Level 6–30 ➔ 1270💎<div class="pkg-price">510 TK</div></div>
         </div>
-    </div>
 
-    <!-- ধাপ ৩: পেমেন্ট মেথড -->
-    <div class="step">
-        <h3>৩. পেমেন্ট তথ্য (bKash / Nagad)</h3>
-        <div class="payment-box">
-            নিচের নম্বরে <strong>Send Money</strong> করে Transaction ID দিন:<br>
-            <strong>bKash / Nagad: 01711675420 (Personal)</strong>
+        <div class="step-label">৩. পেমেন্ট তথ্য (bKash / Nagad)</div>
+        <div class="pay-info">
+            নিচের নম্বরে <strong>Send Money</strong> করে Transaction ID দিন:
+            <div class="copy-row">
+                <strong id="showNumber">017XXXXXXXX</strong>
+                <button type="button" class="copy-btn" onclick="copyNum()">Copy</button>
+            </div>
+            <div id="copyMsg" style="color:#16a34a; font-size:12px; margin-top:4px;"></div>
         </div>
         <input type="text" id="trxid" placeholder="Transaction ID লিখুন (যেমন: 9H7G6F5D)">
+
+        <button type="button" class="submit-btn" onclick="orderNow()">WhatsApp-এ অর্ডার কনফার্ম করুন</button>
     </div>
 
-    <button onclick="sendToWhatsApp()">WhatsApp-এ অর্ডার পাঠান</button>
-</div>
+    <!-- Bottom App-like Navigation -->
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active">🏠<br>Home</a>
+        <a href="#orderArea" class="nav-item">🛍️<br>Packages</a>
+        <a href="#orderArea" class="nav-center">+</a>
+        <a href="#" id="bottomWa" class="nav-item">💬<br>Support</a>
+        <a href="#uid" class="nav-item">👤<br>Top-Up</a>
+    </div>
 
 <script>
+    // এখানে নিজের তথ্য বসাও
+    const paymentNumber = "01711675420";
+    const myWhatsAppNumber = "8801611399485";
+    const telegramLink = "https://t.me/hasantopupcentre20";
+    const facebookLink = "https://www.facebook.com/share/1GKG5xWsyp/";
+
+    document.getElementById("showNumber").innerText = paymentNumber + " (Personal)";
+    document.getElementById("tgLink").href = telegramLink;
+    document.getElementById("fbLink").href = facebookLink;
+    document.getElementById("waSupportLink").href = "https://wa.me/" + myWhatsAppNumber;
+    document.getElementById("bottomWa").href = "https://wa.me/" + myWhatsAppNumber;
+
     let selectedPkg = "";
     let selectedPrice = 0;
 
-    // এখানে নিজের WhatsApp নম্বর দিন (880 দিয়ে শুরু, + বা space ছাড়া)
-    const myWhatsAppNumber = "8801611399485";
+    function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
 
-    function selectPackage(element, pkgName, price) {
-        let cards = document.querySelectorAll('.card');
-        cards.forEach(c => c.classList.remove('selected'));
-        element.classList.add('selected');
-        selectedPkg = pkgName;
+    function selectPkg(el, name, price) {
+        document.querySelectorAll('.pkg-item').forEach(i => i.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedPkg = name;
         selectedPrice = price;
     }
 
-    function sendToWhatsApp() {
-        let uid = document.getElementById('uid').value.trim();
-        let trxid = document.getElementById('trxid').value.trim();
+    function copyNum() {
+        navigator.clipboard.writeText(paymentNumber).then(() => {
+            document.getElementById("copyMsg").innerText = "✅ নম্বর কপি হয়েছে: " + paymentNumber;
+        });
+    }
 
+    function orderNow() {
+        const uid = document.getElementById("uid").value.trim();
+        const trxid = document.getElementById("trxid").value.trim();
         if (!uid || !selectedPkg || !trxid) {
-            alert("দয়া করে UID, প্যাকেজ এবং Transaction ID সবকিছু সঠিকভাবে পূরণ করুন!");
+            alert("দয়া করে Player UID, প্যাকেজ এবং Transaction ID সঠিকভাবে পূরণ করুন!");
             return;
         }
-
-        let message =
+        const msg =
             "🔥 *নতুন Free Fire Top-Up অর্ডার* 🔥%0a" +
             "------------------------%0a" +
             "🆔 *Player UID:* " + uid + "%0a" +
             "💎 *প্যাকেজ:* " + selectedPkg + "%0a" +
             "💰 *টাকা:* " + selectedPrice + " TK%0a" +
             "🧾 *TrxID:* " + trxid;
-
-        let url = "https://wa.me/" + myWhatsAppNumber + "?text=" + message;
-        window.open(url, "_blank");
+        window.open("https://wa.me/" + myWhatsAppNumber + "?text=" + msg, "_blank");
     }
 </script>
 
-</body>XXXXXX
+</body>
+</html>
